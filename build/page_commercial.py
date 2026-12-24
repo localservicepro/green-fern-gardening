@@ -40,7 +40,7 @@ FAQS = [
     ("Do you provide documentation for tenders and owners' corporation meetings?",
      "Yes. We can supply a certificate of currency, Working With Children Check details, and the JSEA and SWMS for your site, along with a written scope and schedule. Owners' corporations and facility managers generally need these for approval, so ask when you request the quote."),
     ("Which Melbourne suburbs do you cover for commercial work?",
-     "Green Fern maintains commercial and industrial grounds across eleven northern suburbs: Craigieburn, Glenroy, Thomastown, Preston, Lalor, Epping, Campbellfield, Broadmeadows, Reservoir, Tullamarine and Northcote. Multi-site clients across those suburbs run on a single contract with one invoice and one point of contact."),
+     "Green Fern maintains commercial and industrial grounds across fourteen northern suburbs: Craigieburn, Glenroy, Thomastown, Preston, Roxburgh Park, Greenvale, Lalor, Epping, Mill Park, Campbellfield, Broadmeadows, Reservoir, Tullamarine and Northcote. Multi-site clients across those suburbs run on a single contract with one invoice and one point of contact."),
 ]
 
 PROPERTY_TYPES = [

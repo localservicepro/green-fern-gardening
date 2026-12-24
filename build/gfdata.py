@@ -56,8 +56,8 @@ LEAD_REDIRECT = SITE_URL + "/thank-you/"
 MAIN_SUBURBS = ["Craigieburn", "Glenroy", "Thomastown", "Preston"]
 
 SUBURBS = [
-    "Craigieburn", "Lalor", "Epping", "Glenroy", "Campbellfield", "Broadmeadows",
-    "Thomastown", "Reservoir", "Tullamarine", "Preston", "Northcote",
+    "Craigieburn", "Roxburgh Park", "Greenvale", "Lalor", "Epping", "Mill Park", "Glenroy",
+    "Campbellfield", "Broadmeadows", "Thomastown", "Reservoir", "Tullamarine", "Preston", "Northcote",
 ]
 
 # Client photography, hosted in the shared Drive folder.
@@ -207,7 +207,7 @@ FAQS_HOME = [
     ("Do you maintain childcare centre and school grounds in Melbourne’s north?",
      "Yes. Childcare centres, schools and strata properties are Green Fern’s core work, including softfall and sandpit top-ups, levelling and playground surface inspection, scheduled around active sites and access windows."),
     ("Which Melbourne suburbs does Green Fern service?",
-     "Craigieburn, Lalor, Epping, Glenroy, Campbellfield, Broadmeadows, Thomastown, Reservoir, Tullamarine, Preston and Northcote."),
+     "Craigieburn, Roxburgh Park, Greenvale, Lalor, Epping, Mill Park, Glenroy, Campbellfield, Broadmeadows, Thomastown, Reservoir, Tullamarine, Preston and Northcote."),
 ]
 
 

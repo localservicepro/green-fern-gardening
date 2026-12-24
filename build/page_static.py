@@ -13,7 +13,7 @@ ABOUT_FAQS = [
     ("Is Green Fern insured?",
      "Yes. Green Fern carries $10M public liability insurance, every crew member holds a current Working With Children Check, and a JSEA and SWMS is filed for every childcare, school and commercial site before the first visit."),
     ("How long has Green Fern been operating in Melbourne’s north?",
-     "Green Fern Gardening Services operates from Craigieburn under ABN 29 279 087 766, servicing eleven suburbs across Melbourne’s northern corridor for homes, childcare centres, schools, strata properties and commercial grounds."),
+     "Green Fern Gardening Services operates from Craigieburn under ABN 29 279 087 766, servicing fourteen suburbs across Melbourne’s northern corridor for homes, childcare centres, schools, strata properties and commercial grounds."),
     ("What makes Green Fern different from other Melbourne gardeners?",
      "A cycle agreed up front with a message before each visit, an experienced uniformed crew, compliance documentation supplied before you ask, and a straightforward quote rather than an open-ended hourly rate."),
 ]
@@ -22,7 +22,7 @@ CONTACT_FAQS = [
     ("How do I get a quote from Green Fern?",
      "Call 0420 462 848 or send the quote form on this page. Marty books a free on-site walkthrough, scopes what actually needs doing, and sends through a straightforward quote — usually within one business day of the walkthrough."),
     ("What areas do you quote in?",
-     "Craigieburn, Glenroy, Thomastown and Preston are our main suburbs, and we cover everything in between — Lalor, Epping, Campbellfield, Broadmeadows, Reservoir, Tullamarine and Northcote. If you are just outside that list, call and ask."),
+     "Craigieburn, Glenroy, Thomastown and Preston are our main suburbs, and we cover everything in between — Roxburgh Park, Greenvale, Lalor, Epping, Mill Park, Campbellfield, Broadmeadows, Reservoir, Tullamarine and Northcote. If you are just outside that list, call and ask."),
     ("How quickly can you start?",
      "Properties in Craigieburn, Glenroy, Thomastown and Preston sit on established rounds and usually get the earliest start date. For other suburbs it depends on the current schedule — we will tell you a real date at the walkthrough, not a maybe."),
     ("Do you charge for quotes?",
@@ -70,7 +70,7 @@ def build_about():
         trail, "Craigieburn VIC 3064", "About Green Fern Gardening Services",
         "Owner-operated grounds maintenance for Melbourne’s northern corridor. Founded and run by %s "
         "from Craigieburn, working for homes, childcare centres, schools, strata properties and "
-        "commercial grounds across eleven suburbs." % OWNER,
+        "commercial grounds across fourteen suburbs." % OWNER,
         '<button class="btn btn--call" type="button" data-modal-open="quote-modal">Get a free quote</button>'
         '<a class="btn btn--ghost" href="tel:%s">Call %s</a>' % (PHONE_E164, PHONE),
         bg_photo="strata-driveway"))
@@ -257,7 +257,7 @@ def build_contact():
 """.format(e164=PHONE_E164, phone=PHONE, email=EMAIL, address=ADDRESS_PUBLIC))
 
     html.append(L.areas_section(
-        "We quote across all eleven suburbs on our round. If your property sits just outside "
+        "We quote across all fourteen suburbs on our round. If your property sits just outside "
         "this list, call and ask — we can often fit it in alongside an existing route."))
     html.append(L.faq_section(CONTACT_FAQS, heading="Quote and booking questions"))
     html.append("</main>\n")
