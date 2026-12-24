@@ -679,3 +679,15 @@ body.modal-open{overflow:hidden}
   max-width:44ch;
   margin:0 auto;
 }
+
+/* ---------- Commercial page: credential facts ---------- */
+.facts{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:620px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:var(--radius-lg);padding:22px 20px;display:flex;flex-direction:column;gap:4px;
+}
+.fact-num{font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.fact-lab{font-size:.95rem;font-weight:650;color:var(--fern-300)}
+.fact-note{font-size:.86rem;color:#9fbfaf;line-height:1.5;margin-top:4px}

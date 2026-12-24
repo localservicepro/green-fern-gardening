@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 
 from gfdata import SITE_URL, SERVICES  # noqa: E402
 from forms import SOURCE_PAGE_TOKEN  # noqa: E402
-import page_home, page_services, page_static, page_terms, service_content  # noqa: E402
+import page_commercial, page_home, page_services, page_static, page_terms, service_content  # noqa: E402
 from terms_content import TERMS  # noqa: E402
 
 
@@ -42,6 +42,7 @@ def main():
     for s in SERVICES:
         write("services/%s/index.html" % s["slug"],
               page_services.build_service(s, service_content.CONTENT[s["slug"]]))
+    write("commercial/index.html", page_commercial.build())
     write("about/index.html", page_static.build_about())
     write("contact/index.html", page_static.build_contact())
     write("thank-you/index.html", page_static.build_thank_you())
@@ -64,7 +65,8 @@ Sitemap: {site}/sitemap.xml
     today = datetime.date.today().isoformat()
     urls = [("/", "1.0", "weekly"), ("/services/", "0.9", "monthly")]
     urls += [("/services/%s/" % s["slug"], "0.8", "monthly") for s in SERVICES]
-    urls += [("/about/", "0.6", "yearly"), ("/contact/", "0.7", "monthly")]
+    urls += [("/commercial/", "0.9", "monthly"),
+             ("/about/", "0.6", "yearly"), ("/contact/", "0.7", "monthly")]
 
     entries = "\n".join(
         """  <url>
@@ -83,7 +85,7 @@ Sitemap: {site}/sitemap.xml
         "http://www.w3.org/1999/xhtml/sitemap-placeholder",
         "http://www.sitemaps.org/schemas/sitemap/0.9"))
 
-    print("Done. %d indexable pages, %d unlisted terms pages." % (9, len(TERMS)))
+    print("Done. %d indexable pages, %d unlisted terms pages." % (10, len(TERMS)))
 
 
 if __name__ == "__main__":
