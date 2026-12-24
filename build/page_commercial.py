@@ -78,6 +78,43 @@ def _fact_cards():
         for i, (n, l, o) in enumerate(items))
 
 
+# Hero rail: the five segments Green Fern serves, shown in the hero's second
+# column. Every item stays in the DOM (crawlable, and the whole list is still
+# readable with motion off); only the highlight moves. Desktop-only, because
+# below 960px the hero is a single column and Jay asked for it kept short.
+RAIL = [
+    ("childcare", "Childcare centres", "Softfall, sandpits, session-time access"),
+    ("school", "Schools", "Ovals, frontages, term-time scheduling"),
+    ("strata", "Strata &amp; owners\u2019 corps", "Common areas, one invoice"),
+    ("retail", "Commercial &amp; retail", "Office parks, car parks, frontages"),
+    ("industrial", "Industrial sites", "Factory surrounds, fence lines, slashing"),
+]
+
+_ICONS = {
+    "childcare": '<circle cx="12" cy="6.5" r="2.6"/><path d="M7.5 21v-3.6a4.5 4.5 0 0 1 9 0V21"/><path d="M3.5 21h17"/>',
+    "school": '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11.2V16c0 1.5 2.5 2.7 5.5 2.7s5.5-1.2 5.5-2.7v-4.8"/>',
+    "strata": '<rect x="3" y="8.5" width="7" height="12.5" rx="1"/><rect x="13" y="4" width="8" height="17" rx="1"/><path d="M5.5 11.8h2M5.5 15.2h2M15.6 7.6h2.8M15.6 11h2.8M15.6 14.4h2.8"/>',
+    "retail": '<path d="M4.2 9.6V20.5h15.6V9.6"/><path d="M2.8 9.6 4.7 4.5h14.6l1.9 5.1z"/><path d="M9.8 20.5v-5.4h4.4v5.4"/>',
+    "industrial": '<path d="M3 21v-9.2l5 3.1v-3.1l5 3.1v-3.1l5 3.1V21z"/><path d="M17.4 11.9V4.4h3.6v7.5"/><path d="M2 21h20"/>',
+}
+
+
+def _hero_rail():
+    items = "\n".join(
+        '''        <li class="rail-item{first}" data-rail-item>
+          <span class="rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{icon}</svg></span>
+          <span class="rail-text"><strong>{name}</strong><span>{detail}</span></span>
+        </li>'''.format(first=" is-active" if i == 0 else "", icon=_ICONS[key], name=name, detail=detail)
+        for i, (key, name, detail) in enumerate(RAIL))
+    return '''<div class="hero-rail" data-rail>
+      <span class="rail-label">Sites we maintain</span>
+      <ul class="rail-list">
+{items}
+      </ul>
+      <p class="rail-foot">Every site run on a written scope and schedule.</p>
+    </div>'''.format(items=items)
+
+
 def build():
     trail = [("Home", "/"), ("Commercial", PATH)]
 
@@ -155,7 +192,7 @@ def build():
         "paperwork already in place before the first visit.",
         '<button class="btn btn--call" type="button" data-modal-open="quote-modal">Request a site quote</button>'
         '<a class="btn btn--ghost" href="tel:%s">Call %s</a>' % (PHONE_E164, PHONE),
-        bg_photo="strata-driveway"))
+        bg_photo="strata-driveway", extra=_hero_rail()))
 
     html.append('<main id="main">\n')
 
