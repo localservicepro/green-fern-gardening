@@ -120,7 +120,10 @@ def build_hub():
             <li>A single point of contact: {owner}, who answers his own phone</li>
           </ul>
         </div>
-        <a class="btn btn--primary" href="/contact/">Ask for a bundled quote</a>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Ask for a bundled quote</a>
+          <a class="btn btn--ghost" href="/commercial/">Commercial &amp; industrial sites</a>
+        </div>
       </div>
     </div>
   </div>

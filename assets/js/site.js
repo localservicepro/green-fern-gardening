@@ -320,4 +320,27 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) {
     el.textContent = String(new Date().getFullYear());
   });
+  /* ---------- Commercial hero rail ----------
+     Moves a highlight down the list of site types. Every row is in the DOM
+     either way; with motion reduced the first row simply stays lit. */
+  var rail = document.querySelector('[data-rail]');
+  if (rail && !reduceMotion) {
+    var railItems = rail.querySelectorAll('[data-rail-item]');
+    if (railItems.length > 1) {
+      var railIdx = 0, railTimer = null, railPaused = false;
+      var railStep = function () {
+        if (railPaused || document.hidden) return;
+        railItems[railIdx].classList.remove('is-active');
+        railIdx = (railIdx + 1) % railItems.length;
+        railItems[railIdx].classList.add('is-active');
+      };
+      railTimer = setInterval(railStep, 2800);
+      /* Hovering or tabbing in holds the current row so it can be read. */
+      rail.addEventListener('mouseenter', function () { railPaused = true; });
+      rail.addEventListener('mouseleave', function () { railPaused = false; });
+      rail.addEventListener('focusin', function () { railPaused = true; });
+      rail.addEventListener('focusout', function () { railPaused = false; });
+    }
+  }
+
 })();

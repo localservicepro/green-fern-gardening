@@ -195,6 +195,7 @@ def header(current=""):
             </div>
           </div>
         </li>
+        {commercial}
         {about}
         {contact}
         <li class="nav-cta"><a class="btn btn--call btn--block" href="tel:{phone_e164}">Call {phone}</a></li>
@@ -210,6 +211,7 @@ def header(current=""):
         business=BUSINESS,
         logo=img("logo", 352),
         home=_nav_link("Home", "/", current),
+        commercial=_nav_link("Commercial", "/commercial/", current),
         services_current=services_current,
         dd_items=dd_items,
         about=_nav_link("About", "/about/", current),
@@ -252,6 +254,7 @@ def footer():
         <h3>Company</h3>
         <ul>
           <li><a href="/">Home</a></li>
+          <li><a href="/commercial/">Commercial &amp; industrial</a></li>
           <li><a href="/about/">About Green Fern</a></li>
           <li><a href="/contact/">Contact &amp; quotes</a></li>
         </ul>

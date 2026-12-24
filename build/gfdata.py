@@ -38,6 +38,7 @@ PORTAL_ANALYTICS = r"""<!-- sales-brain:analytics -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZFKK470FL2');</script>
 <!-- /sales-brain:ga -->
 <script>addEventListener('load',function(){try{if(!/\/(thank-?you|thanks)(\/|$)/i.test(location.pathname)||typeof gtag!=='function')return;var k='sb-lead:'+location.pathname+location.search;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');gtag('event','generate_lead',{page_path:location.pathname});}catch(e){}});</script>
+<script src="https://app.salesbrain.com.au/api/site-widgets/4889139c-7618-4b19-a821-81f6e8800df4" defer></script>
 <!-- /sales-brain:analytics -->"""
 
 # Google Ads account tag. Conversion *labels* are runtime values and live in
