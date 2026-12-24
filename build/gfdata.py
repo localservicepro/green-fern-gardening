@@ -53,6 +53,12 @@ LEAD_REDIRECT = SITE_URL + "/thank-you/"
 # The four suburbs the client leads with — spread across the corridor so the
 # in-between suburbs read as covered. The full list still drives areaServed,
 # the footer and the service-areas section.
+# The Commercial & Industrial page is built and live at /commercial/, but kept
+# out of the site's navigation until it's signed off for go-live. Flip this to
+# True and rebuild to show it in the header nav, the footer and the services
+# hub. Nothing else needs changing.
+COMMERCIAL_IN_NAV = False
+
 MAIN_SUBURBS = ["Craigieburn", "Glenroy", "Thomastown", "Preston"]
 
 SUBURBS = [
