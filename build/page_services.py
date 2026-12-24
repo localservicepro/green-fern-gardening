@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Services hub and the five service pages."""
 
-from gfdata import (COMMERCIAL_IN_NAV, SITE_URL, BUSINESS, PHONE, PHONE_E164, SERVICES, SUBURBS,
+from gfdata import (SITE_URL, BUSINESS, PHONE, PHONE_E164, SERVICES, SUBURBS,
                     TESTIMONIALS, img, alt, local_business_node)
 import layout as L
 
@@ -122,14 +122,13 @@ def build_hub():
         </div>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Ask for a bundled quote</a>
-{commercial_cta}        </div>
+          <a class="btn btn--ghost" href="/commercial/">Commercial &amp; industrial sites</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
-""".format(photo=img("turf-renovation", 720), photo_alt=alt("turf-renovation"), owner="Marty Searle",
-           commercial_cta=('          <a class="btn btn--ghost" href="/commercial/">Commercial &amp; industrial sites</a>\n'
-                           if COMMERCIAL_IN_NAV else "")))
+""".format(photo=img("turf-renovation", 720), photo_alt=alt("turf-renovation"), owner="Marty Searle"))
 
     html.append(L.areas_section(
         "Every service on this page is available right across our service area, anchored on "

@@ -2,7 +2,7 @@
 """Page shell: <head>, header (with the services hover dropdown), footer."""
 
 from forms import quote_modal
-from gfdata import (COMMERCIAL_IN_NAV, SITE_URL, BUSINESS, PHONE, PHONE_E164, EMAIL, ABN, ADDRESS_PUBLIC,
+from gfdata import (SITE_URL, BUSINESS, PHONE, PHONE_E164, EMAIL, ABN, ADDRESS_PUBLIC,
                     SUBURBS, MAIN_SUBURBS, SERVICES,
                     GOOGLE_ADS_ID, PORTAL_ANALYTICS, img, jsonld)
 
@@ -211,8 +211,7 @@ def header(current=""):
         business=BUSINESS,
         logo=img("logo", 352),
         home=_nav_link("Home", "/", current),
-        commercial=(_nav_link("Commercial", "/commercial/", current)
-                    if COMMERCIAL_IN_NAV else ""),
+        commercial=_nav_link("Commercial", "/commercial/", current),
         services_current=services_current,
         dd_items=dd_items,
         about=_nav_link("About", "/about/", current),
@@ -227,9 +226,6 @@ def footer():
     service_links = "\n".join(
         '<li><a href="/services/%s/">%s</a></li>' % (s["slug"], s["nav"]) for s in SERVICES)
     areas = " · ".join(SUBURBS)
-    commercial_link = (
-        '          <li><a href="/commercial/">Commercial &amp; industrial</a></li>\n'
-        if COMMERCIAL_IN_NAV else "")
 
     return """<footer class="site-footer">
   <div class="wrap">
@@ -258,7 +254,8 @@ def footer():
         <h3>Company</h3>
         <ul>
           <li><a href="/">Home</a></li>
-{commercial_link}          <li><a href="/about/">About Green Fern</a></li>
+          <li><a href="/commercial/">Commercial &amp; industrial</a></li>
+          <li><a href="/about/">About Green Fern</a></li>
           <li><a href="/contact/">Contact &amp; quotes</a></li>
         </ul>
       </div>
@@ -289,7 +286,6 @@ def footer():
         business=BUSINESS, owner="Marty Searle", logo_sm=img("logo", 240),
         service_links=service_links, e164=PHONE_E164, phone=PHONE, email=EMAIL,
         address=ADDRESS_PUBLIC, areas=areas, abn=ABN,
-        commercial_link=commercial_link,
     )
 
 
